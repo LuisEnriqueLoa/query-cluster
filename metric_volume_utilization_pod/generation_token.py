@@ -2,7 +2,7 @@ import os
 import requests
 from dotenv import load_dotenv
 
-class GenerationTokenAZAD():
+class GetTokenMicrosoftGraph():
     
     def __init__(self):
         load_dotenv()
@@ -25,14 +25,13 @@ class GenerationTokenAZAD():
         
         response = requests.post(self.__url, data=data)
         if response.status_code == 200:
-            print(response.json())
             return response.json()["access_token"]
         else:
             print(f"Error: {response.status_code}")
             return None
         
 if __name__ == "__main__":
-    token = GenerationTokenAZAD()
+    token = GetTokenMicrosoftGraph()
     
     token.get_access_token()
         
